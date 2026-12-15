@@ -97,6 +97,9 @@ const initialSync: SyncState = {
   dirty: false,
   lastError: null,
   syncing: false,
+  remoteHash: null,
+  remoteUpdatedAt: null,
+  conflict: null,
 }
 
 /** 把 id 移到 targetId 的位置，重排 order */
@@ -479,7 +482,7 @@ export const useStore = create<StoreState>()(
         get().markDirty()
       },
       clearToken: () =>
-        set((s) => ({ sync: { ...s.sync, githubToken: '', lastError: null, dirty: false } })),
+        set((s) => ({ sync: { ...s.sync, githubToken: '', lastError: null } })),
       clearAuth: () =>
         set((s) => ({
           sync: { ...s.sync, githubToken: '', gistId: '', dirty: false, lastError: null },
@@ -488,6 +491,8 @@ export const useStore = create<StoreState>()(
     {
       name: STORAGE_KEY,
       version: 5,
+      // 冲突快照只在内存中保留，启动时会重新对比云端，不写进 localStorage
+      partialize: (state) => ({ ...state, sync: { ...state.sync, conflict: null } }),
       migrate: (persisted, version) => {
         const state = persisted as StoreState
         if (version < 2) {

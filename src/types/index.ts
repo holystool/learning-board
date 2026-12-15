@@ -65,6 +65,30 @@ export interface AppData {
   resources: Resource[]
 }
 
+/** 本地与云端的资源级差异，用于说明冲突里哪边会丢什么 */
+export interface SyncDiff {
+  localCount: number
+  remoteCount: number
+  /** 仅本地有（推送会把它们加进云端） */
+  localOnly: number
+  /** 仅云端有（推送会让它们从云端消失） */
+  remoteOnly: number
+  /** 两边都有但内容不同（只会保留一份） */
+  changed: number
+}
+
+/** 待用户裁决的同步冲突：云端在本地基线之后被改过，且本地也有未推送的更改 */
+export interface SyncConflict {
+  /** 冲突判定时拉到的云端快照，供「保留云端」直接使用 */
+  remote: AppData
+  remoteHash: string
+  /** GitHub 记录的云端更新时间 */
+  remoteUpdatedAt: string
+  /** 本地检测到冲突的时间 */
+  detectedAt: string
+  diff: SyncDiff
+}
+
 /** 仅存本地、不上云的状态 */
 export interface SyncState {
   githubToken: string
@@ -74,4 +98,10 @@ export interface SyncState {
   dirty: boolean
   lastError: string | null
   syncing: boolean
+  /** 上次成功同步时云端内容的指纹，用于判断云端是否被别的设备改过；null 表示还没有基线 */
+  remoteHash: string | null
+  /** 上次成功同步时云端 gist 的 updated_at */
+  remoteUpdatedAt: string | null
+  /** 待用户处理的冲突，只在内存中（不写入 localStorage），启动时会重新检测 */
+  conflict: SyncConflict | null
 }

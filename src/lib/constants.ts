@@ -6,7 +6,17 @@ import type {
 } from '@/types'
 
 export const DATA_VERSION = 1
+
+/**
+ * Gist 文件名，保留改名前的取值。
+ * 改动会导致已同步的历史 Gist 读不到，请勿修改。
+ */
 export const GIST_FILENAME = 'learning-data.json'
+
+/**
+ * 本地持久化 key，保留改名前的取值。
+ * 改动会导致历史 localStorage 数据读不到，请勿修改。
+ */
 export const STORAGE_KEY = 'learning-system'
 
 /** 预置资源类型（可在「类型管理」中改名、换色、换图标、增删、拖动排序） */

@@ -61,7 +61,7 @@ const SAMPLE = `标题 | 方向 | 类型 | 载体 | 链接 | 备注 | 状态
  * 解析每行：标题 | 方向 | 类型 | 载体 | 链接 | 备注 | 状态
  * 分隔符支持 | 或 Tab；状态列可选，填「已完成」或「置顶 / 正在学习」
  */
-function parseRows(
+export function parseRows(
   text: string,
   types: ResourceTypeDef[],
 ): { rows: BulkRow[]; bad: number } {

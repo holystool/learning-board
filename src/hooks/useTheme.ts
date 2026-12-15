@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 
 type Theme = 'light' | 'dark'
-const KEY = 'learning-system-theme'
+const KEY = 'learning-board-theme'
+/** 改名前的旧 key：只读，用于迁移老用户已保存的主题偏好 */
+const LEGACY_KEY = 'learning-system-theme'
 
 function getInitial(): Theme {
-  const saved = localStorage.getItem(KEY) as Theme | null
+  const saved = (localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY)) as Theme | null
   if (saved === 'light' || saved === 'dark') return saved
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }

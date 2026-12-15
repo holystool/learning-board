@@ -55,7 +55,7 @@ function guessTitleFromUrl(raw: string): string {
  * 解析分享唤起参数：?add=1&title=…&url=…&text=…
  * 供 iOS 快捷指令 / 浏览器书签等外部入口直接打开「添加资源」并预填
  */
-function readShareDraft(): AddDraft | null {
+export function readShareDraft(): AddDraft | null {
   const p = new URLSearchParams(window.location.search)
   const text = (p.get('text') ?? '').trim()
   const textUrl = text.match(/https?:\/\/\S+/)?.[0] ?? ''

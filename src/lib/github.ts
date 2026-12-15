@@ -42,8 +42,14 @@ async function request<T>(path: string, token: string, init?: RequestInit): Prom
   return (await res.json()) as T
 }
 
-/** 拉取 Gist 中的数据 */
-export async function fetchGistData(token: string, gistId: string): Promise<AppData> {
+/** 一次拉取的完整快照：数据 + 服务端记录的更新时间 */
+export interface GistSnapshot {
+  data: AppData
+  updatedAt: string
+}
+
+/** 拉取 Gist 快照（数据 + updated_at） */
+export async function fetchGistSnapshot(token: string, gistId: string): Promise<GistSnapshot> {
   const gist = await request<GistResponse>(`/gists/${gistId}`, token)
   const file = gist.files[GIST_FILENAME]
   if (!file) {
@@ -53,11 +59,14 @@ export async function fetchGistData(token: string, gistId: string): Promise<AppD
     throw new Error('数据文件过大被截断，请改用导出/导入 JSON')
   }
   const data = JSON.parse(file.content) as AppData
-  return data
+  return { data, updatedAt: gist.updated_at }
 }
 
-/** 创建一个新的私有 Gist 并写入数据，返回 gistId */
-export async function createGist(token: string, data: AppData): Promise<string> {
+/** 创建一个新的私有 Gist 并写入数据 */
+export async function createGist(
+  token: string,
+  data: AppData,
+): Promise<{ id: string; updatedAt: string }> {
   const body = {
     description: 'Learning Board · 学习资源看板 · 自动同步数据（私有）',
     public: false,
@@ -69,20 +78,25 @@ export async function createGist(token: string, data: AppData): Promise<string> 
     method: 'POST',
     body: JSON.stringify(body),
   })
-  return gist.id
+  return { id: gist.id, updatedAt: gist.updated_at }
 }
 
-/** 更新已有 Gist 中的数据 */
-export async function updateGist(token: string, gistId: string, data: AppData): Promise<void> {
+/** 更新已有 Gist 中的数据，返回服务端记录的新 updated_at */
+export async function updateGist(
+  token: string,
+  gistId: string,
+  data: AppData,
+): Promise<string> {
   const body = {
     files: {
       [GIST_FILENAME]: { content: JSON.stringify(data, null, 2) },
     },
   }
-  await request(`/gists/${gistId}`, token, {
+  const gist = await request<GistResponse>(`/gists/${gistId}`, token, {
     method: 'PATCH',
     body: JSON.stringify(body),
   })
+  return gist.updated_at
 }
 
 /** 校验令牌是否有效（顺便取用户名） */

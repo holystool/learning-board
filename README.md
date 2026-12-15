@@ -7,7 +7,7 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white" />
   <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white" />
   <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss&logoColor=white" />
-  <img alt="PWA" src="https://img.shields.io/badge/PWA-可安装-f59e0b" />
+  <img alt="PWA Manifest" src="https://img.shields.io/badge/PWA-Manifest_与图标-f59e0b" />
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-10b981" />
 </p>
 
@@ -39,8 +39,8 @@
 | 深链直达 | 支持 `?add=1&title=…&url=…` 唤起添加窗口并预填，可配合 iOS 快捷指令从分享菜单收进来 |
 | 批量导入 | 粘贴多行文本批量建档，内置「合并同名项」，重复导入不会造出一堆重复方向 |
 | 备份与恢复 | 一键导出 / 导入 JSON，换设备、换浏览器都不丢 |
-| 私有 Gist 同步 | 填入自己的 Token 与 Gist，多设备共用一份清单；不填就完全离线 |
-| 深色模式 / PWA | 跟随系统或手动切换；可添加到主屏幕，以独立窗口打开 |
+| 私有 Gist 同步 | 填入自己的 Token 与 Gist，多设备共用一份清单；不填就只存本地、不联网 |
+| 深色模式 / PWA | 跟随系统或手动切换；带 Web App Manifest 与图标，可添加到主屏幕以独立窗口打开（无 Service Worker，无离线缓存） |
 
 ## 快速开始
 
@@ -108,6 +108,7 @@ assets/readme/           # README 配图（纯 SVG）
 - 同步是「手动 / 自动整份覆盖」式的 JSON 快照，没有逐条冲突合并。
 - 深链唤起依赖系统分享面板，部分 App 不支持（见上文）。
 - 中文优先，未做多语言。
+- 只有 Web App Manifest 与图标，没有 Service Worker，因此没有离线缓存：断网时无法打开应用，数据仍在本地 `localStorage` 中不受影响。
 
 ## License
 

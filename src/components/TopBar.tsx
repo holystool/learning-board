@@ -78,16 +78,24 @@ export function TopBar({
           onClick={onOpenSync}
           className={cn(
             'inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs transition',
-            sync.dirty
-              ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40'
-              : 'text-stone-500 hover:bg-stone-200/70 dark:hover:bg-stone-800',
+            sync.conflict
+              ? 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40'
+              : sync.dirty
+                ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40'
+                : 'text-stone-500 hover:bg-stone-200/70 dark:hover:bg-stone-800',
           )}
-          title="同步设置"
+          title={sync.conflict ? '同步冲突：云端有更新的数据，请选择保留哪边' : '同步设置'}
           aria-label="同步设置"
         >
           <Cloud size={16} className={sync.syncing ? 'animate-pulse' : ''} />
           <span className="hidden md:inline">
-            {sync.githubToken ? (sync.dirty ? '未同步' : '已同步') : '未连接'}
+            {sync.githubToken
+              ? sync.conflict
+                ? '有冲突'
+                : sync.dirty
+                  ? '未同步'
+                  : '已同步'
+              : '未连接'}
           </span>
         </button>
 
