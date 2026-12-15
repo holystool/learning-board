@@ -29,14 +29,12 @@ export const DEFAULT_TYPES: ResourceTypeDef[] = [
 
 /** 载体分类（可在「载体」管理中增删、改名、拖动排序） */
 export const DEFAULT_PLATFORM_CATEGORIES: PlatformCategory[] = [
-  { id: 'physical', label: '实体', order: 0 },
-  { id: 'reading', label: '阅读与出版', order: 1 },
-  { id: 'course', label: '课程与视频', order: 2 },
-  { id: 'audio', label: '音频与播客', order: 3 },
-  { id: 'storage', label: '网盘与存储', order: 4 },
-  { id: 'social', label: '订阅与社交', order: 5 },
-  { id: 'tool', label: '笔记与工具', order: 6 },
-  { id: 'other', label: '其他', order: 7 },
+  { id: 'reading', label: '阅读与出版', order: 0 },
+  { id: 'course', label: '课程与视频', order: 1 },
+  { id: 'audio', label: '音频与播客', order: 2 },
+  { id: 'storage', label: '网盘与存储', order: 3 },
+  { id: 'social', label: '订阅与社交', order: 4 },
+  { id: 'other', label: '其他', order: 5 },
 ]
 
 /** 首次启动时的预置方向 */
@@ -48,37 +46,31 @@ export const DEFAULT_DIRECTIONS: Direction[] = [
 ]
 
 /**
- * 预置载体。
+ * 预置载体，按分类分组排列（order 为全局顺序，分类内部按此顺序展示）。
  * scheme：选中后自动填入链接框。已知 App 用自定义协议（weread:// 等），
- * 无可靠协议的给官网地址，纸质书/极空间/自定义留空。
+ * 无可靠协议的给官网地址，纸质书留空。
  */
 export const DEFAULT_PLATFORMS: Platform[] = [
-  // 实体
-  { id: 'plat-paper', name: '纸质书', color: '#a16207', order: 0, category: 'physical', scheme: '' },
   // 阅读与出版
+  { id: 'plat-paper', name: '纸质书', color: '#a16207', order: 0, category: 'reading', scheme: '' },
   { id: 'plat-weread', name: '微信读书', color: '#07c160', order: 1, category: 'reading', scheme: 'weread://' },
-  { id: 'plat-dedao', name: '得到', color: '#1a1a1a', order: 2, category: 'reading', scheme: 'dedao://' },
-  { id: 'plat-vistopia', name: '看理想', color: '#b45309', order: 3, category: 'reading', scheme: 'vistopia://' },
-  { id: 'plat-zhongdu', name: '三联中读', color: '#0f766e', order: 4, category: 'reading', scheme: 'https://www.zsread.com' },
   // 课程与视频
-  { id: 'plat-bilibili', name: '哔哩哔哩', color: '#fb7299', order: 5, category: 'course', scheme: 'bilibili://' },
-  { id: 'plat-youtube', name: 'YouTube', color: '#ff0000', order: 6, category: 'course', scheme: 'youtube://' },
-  { id: 'plat-open163', name: '网易公开课', color: '#dc2626', order: 7, category: 'course', scheme: 'https://open.163.com' },
-  { id: 'plat-coursera', name: 'Coursera', color: '#0056d2', order: 8, category: 'course', scheme: 'coursera-mobile://' },
-  { id: 'plat-qianliao', name: '千聊', color: '#f97316', order: 9, category: 'course', scheme: 'qlchat://' },
+  { id: 'plat-bilibili', name: '哔哩哔哩', color: '#fb7299', order: 2, category: 'course', scheme: 'bilibili://' },
+  { id: 'plat-youtube', name: 'YouTube', color: '#ff0000', order: 3, category: 'course', scheme: 'youtube://' },
+  { id: 'plat-open163', name: '网易公开课', color: '#dc2626', order: 4, category: 'course', scheme: 'https://open.163.com' },
+  { id: 'plat-qianliao', name: '千聊', color: '#f97316', order: 5, category: 'course', scheme: 'qlchat://' },
   // 音频与播客
-  { id: 'plat-spotify', name: 'Spotify', color: '#1db954', order: 10, category: 'audio', scheme: 'spotify://' },
+  { id: 'plat-vistopia', name: '看理想', color: '#b45309', order: 6, category: 'audio', scheme: 'vistopia://' },
+  { id: 'plat-spotify', name: 'Spotify', color: '#1db954', order: 7, category: 'audio', scheme: 'spotify://' },
+  { id: 'plat-cosmos', name: '小宇宙', color: '#475569', order: 8, category: 'audio', scheme: 'cosmos://' },
+  { id: 'plat-ximalaya', name: '喜马拉雅', color: '#334155', order: 9, category: 'audio', scheme: 'ximalaya://' },
   // 网盘与存储
+  { id: 'plat-baiduyun', name: '百度网盘', color: '#2932e1', order: 10, category: 'storage', scheme: 'baiduyun://' },
   { id: 'plat-alipan', name: '阿里云盘', color: '#637dff', order: 11, category: 'storage', scheme: 'alipan://' },
-  { id: 'plat-baiduyun', name: '百度网盘', color: '#2932e1', order: 12, category: 'storage', scheme: 'baiduyun://' },
-  { id: 'plat-quark', name: '夸克云盘', color: '#7c3aed', order: 13, category: 'storage', scheme: 'quark://' },
-  { id: 'plat-zspace', name: '极空间', color: '#0ea5e9', order: 14, category: 'storage', scheme: '' },
+  { id: 'plat-quark', name: '夸克云盘', color: '#7c3aed', order: 12, category: 'storage', scheme: 'quark://' },
   // 订阅与社交
-  { id: 'plat-instagram', name: 'Instagram', color: '#e1306c', order: 15, category: 'social', scheme: 'instagram://' },
-  { id: 'plat-substack', name: 'Substack', color: '#ff6719', order: 16, category: 'social', scheme: 'https://substack.com' },
-  // 笔记与工具
-  { id: 'plat-notion', name: 'Notion', color: '#37352f', order: 17, category: 'tool', scheme: 'notion://' },
+  { id: 'plat-instagram', name: 'Instagram', color: '#e1306c', order: 13, category: 'social', scheme: 'instagram://' },
+  { id: 'plat-x', name: 'X', color: '#0f172a', order: 14, category: 'social', scheme: 'twitter://' },
   // 其他
-  { id: 'plat-web', name: '网页', color: '#64748b', order: 18, category: 'other', scheme: 'https://' },
-  { id: 'plat-custom', name: '自定义', color: '#94a3b8', order: 19, category: 'other', scheme: '' },
+  { id: 'plat-web', name: '网页', color: '#64748b', order: 15, category: 'other', scheme: 'https://' },
 ]

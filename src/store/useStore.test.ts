@@ -97,12 +97,12 @@ describe('persist migrate', () => {
       order: DEFAULT_PLATFORMS.length + 1,
     })
 
-    // 指向被移除载体（网盘 / 未知 id）的资源改归「自定义」，其余保持不变
+    // 指向被移除载体（网盘 / 未知 id）的资源改归「网页」，其余保持不变
     expect(out.resources.map((r) => r.platformId)).toEqual([
-      'plat-custom',
+      'plat-web',
       'plat-weread',
       'plat-mine',
-      'plat-custom',
+      'plat-web',
     ])
   })
 

@@ -513,11 +513,11 @@ export const useStore = create<StoreState>()(
             }))
           const keptCustomIds = new Set(custom.map((p) => p.id))
           state.platforms = [...DEFAULT_PLATFORMS.map((p) => ({ ...p })), ...custom]
-          // 指向已移除载体（如「网盘」plat-pan）的资源归入「自定义」
+          // 指向已移除载体（如「网盘」plat-pan）的资源归入「网页」
           state.resources = (state.resources ?? []).map((r) =>
             newIds.has(r.platformId) || keptCustomIds.has(r.platformId)
               ? r
-              : { ...r, platformId: 'plat-custom' },
+              : { ...r, platformId: 'plat-web' },
           )
         }
         if (version < 4) {
