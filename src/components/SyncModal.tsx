@@ -127,7 +127,7 @@ export function SyncModal({ open, onClose }: Props) {
             <li>
               打开{' '}
               <a
-                href="https://github.com/settings/tokens/new?scopes=gist&description=learning-system-sync"
+                href="https://github.com/settings/tokens/new?scopes=gist&description=learning-board-sync"
                 target="_blank"
                 rel="noreferrer"
                 className="text-indigo-500 hover:underline inline-flex items-center gap-0.5"

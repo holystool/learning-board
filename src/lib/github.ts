@@ -59,7 +59,7 @@ export async function fetchGistData(token: string, gistId: string): Promise<AppD
 /** 创建一个新的私有 Gist 并写入数据，返回 gistId */
 export async function createGist(token: string, data: AppData): Promise<string> {
   const body = {
-    description: '学习资源管理系统 · 自动同步数据（私有）',
+    description: 'Learning Board · 学习资源看板 · 自动同步数据（私有）',
     public: false,
     files: {
       [GIST_FILENAME]: { content: JSON.stringify(data, null, 2) },

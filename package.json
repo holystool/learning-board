@@ -1,5 +1,5 @@
 {
-  "name": "learning-resource-manager",
+  "name": "learning-board",
   "private": true,
   "version": "1.0.0",
   "description": "本地优先的学习资源看板：按学习方向与类型浏览书、课程、播客与碎片资料",
