@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" role="img" aria-label="数据流：界面添加、深链唤起、批量文本导入写入浏览器本地存储，再通过私有 Gist 同步到其他设备">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c7c2bc"/>
+    </marker>
+  </defs>
+
+  <title>数据流：多个入口写入浏览器本地存储，再经私有 Gist 同步到其他设备</title>
+  <rect width="1200" height="320" fill="#faf8f5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <!-- 三个入口 -->
+    <rect x="40" y="52" width="210" height="48" rx="12" fill="#ffffff" stroke="#e7e5e4"/>
+    <text x="60" y="82" fill="#44403c" font-size="17">添加弹窗</text>
+    <text x="150" y="82" fill="#b8b2ac" font-size="13">手动登记</text>
+
+    <rect x="40" y="136" width="210" height="48" rx="12" fill="#ffffff" stroke="#e7e5e4"/>
+    <text x="60" y="166" fill="#44403c" font-size="17">深链唤起</text>
+    <text x="150" y="166" fill="#b8b2ac" font-size="13">?add=1&amp;url=…</text>
+
+    <rect x="40" y="220" width="210" height="48" rx="12" fill="#ffffff" stroke="#e7e5e4"/>
+    <text x="60" y="250" fill="#44403c" font-size="17">批量文本导入</text>
+    <text x="186" y="250" fill="#b8b2ac" font-size="13">清单</text>
+
+    <!-- 汇合线 -->
+    <path d="M250 76 H296 V244 H250" fill="none" stroke="#e0dcd7" stroke-width="1.6"/>
+    <line x1="296" y1="160" x2="348" y2="160" stroke="#c7c2bc" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+    <!-- 本地存储 -->
+    <rect x="360" y="100" width="230" height="120" rx="16" fill="#ffffff" stroke="#e7e5e4"/>
+    <text x="384" y="142" fill="#1c1917" font-size="19" font-weight="600">浏览器本地存储</text>
+    <text x="384" y="172" fill="#78716c" font-size="14">localStorage · 无需账号</text>
+    <rect x="384" y="186" width="86" height="20" rx="10" fill="#f59e0b" fill-opacity="0.16"/>
+    <text x="396" y="201" fill="#b45309" font-size="12">local-first</text>
+
+    <line x1="590" y1="160" x2="648" y2="160" stroke="#c7c2bc" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="596" y="146" fill="#a8a29e" font-size="12">同步</text>
+
+    <!-- Gist -->
+    <rect x="660" y="100" width="230" height="120" rx="16" fill="#ffffff" stroke="#e7e5e4"/>
+    <text x="684" y="142" fill="#1c1917" font-size="19" font-weight="600">私有 GitHub Gist</text>
+    <text x="684" y="172" fill="#78716c" font-size="14">JSON 快照 · 由你掌控</text>
+    <rect x="684" y="186" width="72" height="20" rx="10" fill="#6366f1" fill-opacity="0.14"/>
+    <text x="696" y="201" fill="#4f46e5" font-size="12">可选</text>
+
+    <line x1="890" y1="160" x2="948" y2="160" stroke="#c7c2bc" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="898" y="146" fill="#a8a29e" font-size="12">拉取</text>
+
+    <!-- 其他设备 -->
+    <rect x="960" y="100" width="200" height="120" rx="16" fill="#ffffff" stroke="#e7e5e4"/>
+    <text x="984" y="142" fill="#1c1917" font-size="19" font-weight="600">其他设备</text>
+    <text x="984" y="172" fill="#78716c" font-size="14">手机 · 平板 · PWA</text>
+
+    <text x="40" y="300" fill="#b8b2ac" font-size="13">没有服务器：所有写入先落在本机，联网与同步都由你主动触发。</text>
+  </g>
+</svg>
